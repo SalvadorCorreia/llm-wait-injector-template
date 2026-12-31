@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const providerList = document.getElementById("provider-list");
   const resetBtn = document.getElementById("reset-time-btn");
 
-  // Promise-based: Firefox's browser.* namespace does not accept callbacks.
   extAPI.storage.local
     .get({ globalEnabled: true, totalWaitTimeMs: 0 })
     .then((data) => {

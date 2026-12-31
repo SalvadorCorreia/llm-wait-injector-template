@@ -36,9 +36,6 @@ This repository is your workspace; the engine stays isolated in `core/`.
   `npm run sync-manifest` instead (see below). Your own scripts in that entry
   are kept, after the core's.
 
-Use promise-based extension APIs (`await chrome.storage.local.get(...)`), not
-callbacks: Firefox's `browser.*` namespace does not accept callbacks.
-
 ```bash
 npm run check    # manifest sync, ESLint, Prettier and web-ext lint
 npm run build    # package the extension into web-ext-artifacts/
