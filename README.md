@@ -16,14 +16,14 @@ This is a quick-start template for building browser extensions that inject custo
 
 This repository is your workspace. The core engine is safely isolated in the `core/` directory.
 
-* `payload/`: Edit `index.js` and `style.css` to build your custom injection.
-* `manifest.json`: Update your extension name, descriptions, and permissions. Ensure all core scripts point to the `core/` directory.
-* `icons/`: Replace the default images with your own extension icons.
+- `payload/`: Edit `index.js` and `style.css` to build your custom injection.
+- `manifest.json`: Update your extension name, descriptions, and permissions. Ensure all core scripts point to the `core/` directory.
+- `icons/`: Replace the default images with your own extension icons.
 
 To test the extension:
 
-* **Chrome/Edge:** Go to `chrome://extensions/`, enable "Developer mode", and click "Load unpacked". Select the root folder of this repository.
-* **Firefox:** Go to `about:debugging#/runtime/this-firefox` and click "Load Temporary Add-on". Select any file in this repository.
+- **Chrome/Edge:** Go to `chrome://extensions/`, enable "Developer mode", and click "Load unpacked". Select the root folder of this repository.
+- **Firefox:** Go to `about:debugging#/runtime/this-firefox` and click "Load Temporary Add-on". Select any file in this repository.
 
 ## Updating the Core Engine
 
