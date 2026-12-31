@@ -75,11 +75,11 @@ before merging: it lists the changes extensions must make.
 
   Uploading to the Chrome Web Store and addons.mozilla.org stays manual.
 
-`npm audit` currently reports advisories in `web-ext`'s own dependencies. They
-are denial-of-service issues in HTML parsing, reachable only while
-`web-ext` lints this repository's own files, and nothing from them ships in
-the extension. No `web-ext` release fixes them yet; Dependabot will propose
-the update when one does.
+`npm audit` currently reports advisories in `web-ext`'s own dependencies:
+mostly denial of service, plus escaping bugs in `css-what` and `minimatch`.
+They are only reachable while `web-ext` processes this repository's own files,
+and none of that code ships in the extension. No `web-ext` release fixes them
+yet; Dependabot will propose the update when one does.
 
 ## License
 
