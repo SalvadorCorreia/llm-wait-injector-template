@@ -1,39 +1,87 @@
 # [Your Extension Name]
 
-This is a quick-start template for building browser extensions that inject custom content into LLM wait states. It is powered by the [llm-wait-injector](https://github.com/SalvadorCorreia/llm-wait-injector) engine.
+A quick-start template for browser extensions that show custom content while
+an LLM chat site is generating a response. It is powered by the
+[llm-wait-injector](https://github.com/SalvadorCorreia/llm-wait-injector)
+engine, included as a Git submodule in `core/`.
 
 ## Setup
 
-1. Click the **Use this template** button on GitHub to create your own repository.
-2. Clone your new repository to your local machine.
-3. Initialize the core engine by running this command in the project root:
+1. Click **Use this template** on GitHub to create your own repository.
+2. Clone it and fetch the core engine:
+
    ```bash
    git submodule update --init
-
+   npm ci
    ```
+
+3. Make it yours:
+   - `manifest.json`: set `name`, `description` and `version`, and replace
+     the placeholder Firefox add-on ID in `browser_specific_settings.gecko.id`
+     with your own (for example `my-extension@example.com`).
+   - `icons/`: replace the images. The manifest expects 16, 48 and 128 pixel
+     PNGs.
+   - `LICENSE`: replace it if MIT does not suit you. The core in `core/` keeps
+     its own license.
 
 ## Development
 
-This repository is your workspace. The core engine is safely isolated in the `core/` directory.
+This repository is your workspace; the engine stays isolated in `core/`.
 
-* `payload/`: Edit `index.js` and `style.css` to build your custom injection.
-* `manifest.json`: Update your extension name, descriptions, and permissions. Ensure all core scripts point to the `core/` directory.
-* `icons/`: Replace the default images with your own extension icons.
-
-To test the extension:
-
-* **Chrome/Edge:** Go to `chrome://extensions/`, enable "Developer mode", and click "Load unpacked". Select the root folder of this repository.
-* **Firefox:** Go to `about:debugging#/runtime/this-firefox` and click "Load Temporary Add-on". Select any file in this repository.
-
-## Updating the Core Engine
-
-To receive bug fixes and new LLM providers from the core engine without affecting your custom files, run:
+- `payload/`: edit `index.js` and `style.css`. `window.LLMPayload.mount(container, theme)`
+  is called when a response starts and `unmount()` when it ends.
+- `menu/`: the toolbar popup. Add your payload's settings under
+  "Payload Settings". The provider list comes from the core.
+- `manifest.json`: never edit the core's `content_scripts` entry by hand. Run
+  `npm run sync-manifest` instead (see below). Your own scripts in that entry
+  are kept, after the core's.
 
 ```bash
-git submodule update --remote
-
+npm run check    # manifest sync, ESLint, Prettier and web-ext lint
+npm run build    # package the extension into web-ext-artifacts/
 ```
+
+To try the extension:
+
+- **Chrome/Edge:** open `chrome://extensions/`, enable "Developer mode", click
+  "Load unpacked" and select this folder.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, click "Load
+  Temporary Add-on" and select `manifest.json`.
+
+## Updating the core engine
+
+Dependabot opens a pull request when the core has new commits. To update by
+hand:
+
+```bash
+git submodule update --remote core
+npm run sync-manifest
+npm run check
+```
+
+Read the core's [CHANGELOG](https://github.com/SalvadorCorreia/llm-wait-injector/blob/main/CHANGELOG.md)
+before merging: it lists the changes extensions must make.
+
+## Continuous integration and releases
+
+- `.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every
+  push and pull request, and lints the workflows themselves.
+- `.github/workflows/release.yml` publishes a GitHub release with the packaged
+  extension when you push a tag matching the manifest version:
+
+  ```bash
+  git tag v1.0.0 && git push origin v1.0.0
+  ```
+
+  Uploading to the Chrome Web Store and addons.mozilla.org stays manual.
+
+`npm audit` currently reports advisories in `web-ext`'s own dependencies:
+mostly denial of service, plus escaping bugs in `css-what` and `minimatch`.
+They are only reachable while `web-ext` processes this repository's own files,
+and none of that code ships in the extension. No `web-ext` release fixes them
+yet; Dependabot will propose the update when one does.
 
 ## License
 
-This template is provided under the [MIT License](https://www.google.com/search?q=LICENSE). You can replace the root `LICENSE` file with one that fits your project. The core engine inside the `core/` directory retains its original license.
+This template is provided under the [MIT License](LICENSE). The core engine
+in `core/` keeps its own license.
