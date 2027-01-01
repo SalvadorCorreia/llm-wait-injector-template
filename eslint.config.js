@@ -19,7 +19,7 @@ export default [
     },
   },
   {
-    files: ["*.config.js", "web-ext-config.mjs"],
+    files: ["*.config.js"],
     languageOptions: {
       sourceType: "module",
       globals: {
