@@ -30,5 +30,23 @@
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "web-ext": "^10.10.0"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "**/*",
+      "!manifest.json",
+      "!LICENSE",
+      "!icons",
+      "!icons/icon-*.png",
+      "!menu",
+      "!menu/**",
+      "!payload",
+      "!payload/**",
+      "!core",
+      "!core/LICENSE",
+      "!core/providers.json",
+      "!core/src",
+      "!core/src/**"
+    ]
   }
 }
