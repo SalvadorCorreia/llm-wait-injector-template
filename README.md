@@ -59,7 +59,7 @@ npm run sync-manifest
 npm run check
 ```
 
-Read the core's [CHANGELOG](https://github.com/SalvadorCorreia/llm-wait-injector/blob/main/docs/CHANGELOG.md)
+Read [Upgrading an extension](https://github.com/SalvadorCorreia/llm-wait-injector#upgrading-an-extension)
 before merging: it lists the changes extensions must make.
 
 ## Continuous integration and releases
